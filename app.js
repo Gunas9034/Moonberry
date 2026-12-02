@@ -10,6 +10,16 @@ const images = {
   style: img('photo-1434389677669-e08b4cac3105'),
   hands: img('photo-1544126592-807ade215a0b')
 };
+const submenuImageAssets = new Map([
+  [images.baby, 'assets/submenu/baby.jpg'],
+  [images.sleep, 'assets/submenu/sleep.jpg'],
+  [images.kids, 'assets/submenu/kids.jpg'],
+  [images.adult, 'assets/submenu/adult.jpg'],
+  [images.play, 'assets/submenu/play.jpg'],
+  [images.child, 'assets/submenu/child.jpg'],
+  [images.style, 'assets/submenu/style.jpg'],
+  [images.hands, 'assets/submenu/hands.jpg']
+]);
 
 const site = {
   announcement: 'Welcome to Moon Berry — a preview of our family essentials',
@@ -29,59 +39,65 @@ const menu = [
   { label: 'Cloth Diapers', filter: 'diapers', subtitle: 'Reusable comfort for babies', image: images.sleep, children: [
     { label: 'Freesize Cloth Diapers', filter: 'freesize-diapers', image: images.sleep },
     { label: 'Overnight Cloth Diapers', filter: 'overnight-diapers', image: images.baby },
-    { label: 'Newborn Cloth Diapers', filter: 'newborn-diapers' },
-    { label: 'Pant-Style Diapers', filter: 'pant-diapers' },
-    { label: 'Swim Diapers', filter: 'swim-diapers' },
-    { label: 'Diaper Inserts & Liners', filter: 'diaper-inserts' },
-    { label: 'Special Needs Diapers', filter: 'special-needs-diapers' },
+    { label: 'Newborn Cloth Diapers', filter: 'newborn-diapers', image: images.baby },
+    { label: 'Pant-Style Diapers', filter: 'pant-diapers', image: images.child },
+    { label: 'Swim Diapers', filter: 'swim-diapers', image: images.play },
+    { label: 'Diaper Inserts & Liners', filter: 'diaper-inserts', image: images.sleep },
+    { label: 'Special Needs Diapers', filter: 'special-needs-diapers', image: images.baby },
     { label: 'All Cloth Diapers', filter: 'diapers', image: images.sleep }] },
   { label: 'Underwear & Pants', filter: 'underwear', subtitle: 'Everyday pants for kids and adults', image: images.child, children: [
-    { label: 'Padded Underwear', filter: 'padded-underwear' },
+    { label: 'Padded Underwear', filter: 'padded-underwear', image: images.child },
     { label: 'Kids Underwear & Pants', filter: 'kids-pants', image: images.child },
     { label: 'Adult Underwear', filter: 'adult-underwear', image: images.style },
-    { label: 'Cycling Shorts', filter: 'cycling-shorts' },
-    { label: 'Jogger Pants', filter: 'jogger-pants' },
-    { label: 'Bedwetting Diapers', filter: 'bedwetting-diapers' },
-    { label: 'All Underwear & Pants', filter: 'underwear' }] },
+    { label: 'Cycling Shorts', filter: 'cycling-shorts', image: images.adult },
+    { label: 'Jogger Pants', filter: 'jogger-pants', image: images.child },
+    { label: 'Bedwetting Diapers', filter: 'bedwetting-diapers', image: images.baby },
+    { label: 'All Underwear & Pants', filter: 'underwear', image: images.child }] },
   { label: 'Langots & Nappies', filter: 'langots', subtitle: 'Day 0 - 9 months', image: images.baby, children: [
     { label: 'Cotton Langots', filter: 'cotton-langots', image: images.baby },
     { label: 'Baby Nappies', filter: 'baby-nappies', image: images.hands },
-    { label: 'Baby Wipes', filter: 'baby-wipes' },
-    { label: 'All Langots & Nappies', filter: 'langots' }] },
+    { label: 'Baby Wipes', filter: 'baby-wipes', image: images.hands },
+    { label: 'All Langots & Nappies', filter: 'langots', image: images.baby }] },
   { label: 'T-shirts', filter: 'tshirts', subtitle: 'Baby to adult', image: images.kids, children: [
-    { label: 'Baby T-shirts', filter: 'baby-tees' }, { label: 'Kids T-shirts', filter: 'kids-tees' }, { label: 'Adult T-shirts', filter: 'adult-tees' }, { label: 'All T-shirts', filter: 'tshirts' }] },
+    { label: 'Baby T-shirts', filter: 'baby-tees', image: images.baby },
+    { label: 'Kids T-shirts', filter: 'kids-tees', image: images.kids },
+    { label: 'Adult T-shirts', filter: 'adult-tees', image: images.adult },
+    { label: 'All T-shirts', filter: 'tshirts', image: images.kids }] },
   { label: 'Innerwear', filter: 'inners', subtitle: 'Baby to adult inners', image: images.play, children: [
-    { label: 'Baby Innerwear', filter: 'baby-inners' }, { label: 'Kids Innerwear', filter: 'kids-inners' }, { label: 'Adult Innerwear', filter: 'adult-inners' }, { label: 'All Innerwear', filter: 'inners' }] },
+    { label: 'Baby Innerwear', filter: 'baby-inners', image: images.baby },
+    { label: 'Kids Innerwear', filter: 'kids-inners', image: images.child },
+    { label: 'Adult Innerwear', filter: 'adult-inners', image: images.adult },
+    { label: 'All Innerwear', filter: 'inners', image: images.play }] },
   { label: 'Periods & Mom Care', filter: 'mom', subtitle: 'Care for every mom', image: images.style, children: [
     { label: 'Reusable Period Pads', filter: 'period-pads', image: images.style },
-    { label: 'Period Underwear', filter: 'period-underwear' },
-    { label: 'Teen Period Underwear', filter: 'teen-period-underwear' },
-    { label: 'Bladder Leak Underwear', filter: 'bladder-underwear' },
-    { label: 'All Mom Care', filter: 'mom' }] },
+    { label: 'Period Underwear', filter: 'period-underwear', image: images.style },
+    { label: 'Teen Period Underwear', filter: 'teen-period-underwear', image: images.child },
+    { label: 'Bladder Leak Underwear', filter: 'bladder-underwear', image: images.adult },
+    { label: 'All Mom Care', filter: 'mom', image: images.style }] },
   { label: 'Little Essentials', filter: 'little', subtitle: 'Small things that help every day', image: images.hands, children: [
     { label: 'Baby Essentials Kits', filter: 'little-kits', image: images.hands },
-    { label: 'Baby Wipes', filter: 'little-baby-wipes' },
-    { label: 'Bibs', filter: 'little-bibs' },
-    { label: 'All Little Essentials', filter: 'little' }] },
+    { label: 'Baby Wipes', filter: 'little-baby-wipes', image: images.hands },
+    { label: 'Bibs', filter: 'little-bibs', image: images.baby },
+    { label: 'All Little Essentials', filter: 'little', image: images.hands }] },
   { label: 'Thermal Wear', filter: 'thermal', subtitle: 'Warm layers for cooler days', image: images.adult, children: [
     { label: 'Kids Thermal Sets', filter: 'kids-thermal', image: images.kids },
-    { label: 'Baby Thermal Wear', filter: 'baby-thermal' },
-    { label: 'Adult Thermal Wear', filter: 'adult-thermal' },
-    { label: 'All Thermal Wear', filter: 'thermal' }] },
+    { label: 'Baby Thermal Wear', filter: 'baby-thermal', image: images.baby },
+    { label: 'Adult Thermal Wear', filter: 'adult-thermal', image: images.adult },
+    { label: 'All Thermal Wear', filter: 'thermal', image: images.adult }] },
   { label: 'New Born Essentials', filter: 'newborn', subtitle: 'For the first days', image: images.baby, children: [
     { label: 'Newborn Starter Kits', filter: 'newborn-kits', image: images.baby },
     { label: 'Cotton Langots', filter: 'newborn-langots', image: images.baby },
-    { label: 'Baby Wipes', filter: 'newborn-baby-wipes' },
-    { label: 'Nursing & Feeding', filter: 'nursing-feeding' },
-    { label: 'Bibs', filter: 'newborn-bibs' },
-    { label: 'Bottle Covers', filter: 'bottle-covers' },
-    { label: 'Pillows & Swaddles', filter: 'pillows-swaddles' },
-    { label: 'Changing Mats', filter: 'changing-mats' },
-    { label: 'All Newborn Essentials', filter: 'newborn' }] },
+    { label: 'Baby Wipes', filter: 'newborn-baby-wipes', image: images.hands },
+    { label: 'Nursing & Feeding', filter: 'nursing-feeding', image: images.baby },
+    { label: 'Bibs', filter: 'newborn-bibs', image: images.baby },
+    { label: 'Bottle Covers', filter: 'bottle-covers', image: images.baby },
+    { label: 'Pillows & Swaddles', filter: 'pillows-swaddles', image: images.sleep },
+    { label: 'Changing Mats', filter: 'changing-mats', image: images.hands },
+    { label: 'All Newborn Essentials', filter: 'newborn', image: images.baby }] },
   { label: 'Gifting', filter: 'gifting', subtitle: 'Gifts for every occasion', image: images.hands, children: [
     { label: 'Newborn Starter Kits', filter: 'gift-newborn-kits', image: images.baby },
     { label: 'Gift Boxes', filter: 'gift-boxes', image: images.sleep },
-    { label: 'All Gifts', filter: 'gifting' }] }
+    { label: 'All Gifts', filter: 'gifting', image: images.hands }] }
 ];
 
 const products = [
@@ -109,6 +125,11 @@ const $ = selector => document.querySelector(selector);
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const collectionUrl = filter => `#/c/${filter}`;
+const submenuImage = (child, parentImage) => {
+  const matchingProduct = products.find(product => product.filters.includes(child.filter));
+  const source = matchingProduct ? matchingProduct.image : child.image || parentImage || images.baby;
+  return submenuImageAssets.get(source) || source;
+};
 
 const collections = { all: { label: 'All products', subtitle: 'Everything for the whole family' } };
 ageMenu.forEach(item => { collections[item.filter] = item; });
@@ -159,7 +180,7 @@ function renderChrome() {
   $('#main-menu').innerHTML = menu.map((item, index) => item.children ? `
     <li class="nav-item dropdown nav-dropdown">
       <button type="button" class="nav-link dropdown-toggle nav-trigger" aria-expanded="false" aria-controls="menu-${item.filter}">${item.label}</button>
-      <div class="dropdown-menu shadow overflow-auto ${index >= menu.length / 2 ? 'dropdown-menu-xl-end' : ''}" id="menu-${item.filter}" data-bs-popper="static" style="max-height: 50vh">${item.children.map(child => `<a class="dropdown-item d-flex align-items-center gap-2 py-2" href="${collectionUrl(child.filter)}">${child.image ? `<img class="rounded object-fit-cover flex-shrink-0" src="${child.image}" alt="" width="36" height="36" loading="lazy">` : ''}<span>${child.label}</span></a>`).join('')}</div>
+      <div class="dropdown-menu shadow overflow-auto ${index >= menu.length / 2 ? 'dropdown-menu-xl-end' : ''}" id="menu-${item.filter}" data-bs-popper="static" style="max-height: 50vh">${item.children.map(child => `<a class="dropdown-item d-flex align-items-center gap-2 py-2" href="${collectionUrl(child.filter)}"><img class="rounded object-fit-cover flex-shrink-0" src="${submenuImage(child, item.image)}" alt="" width="44" height="40" loading="eager" decoding="async"><span>${child.label}</span></a>`).join('')}</div>
     </li>` : `<li class="nav-item"><a class="nav-link" href="${collectionUrl(item.filter)}">${item.label}</a></li>`).join('');
   $('#footer-menu').innerHTML = menu.map(item => `<a class="link-light link-opacity-75 text-decoration-none" href="${collectionUrl(item.filter)}">${item.label}</a>`).join('');
   $('#hero-image').src = site.hero.image;
@@ -350,13 +371,6 @@ document.addEventListener('click', event => {
     closeDropdowns();
   }
 });
-nav.addEventListener('pointerover', event => {
-  if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 1200px) and (hover: hover)').matches) return;
-  const dropdown = event.target.closest('.nav-dropdown');
-  if (!dropdown || dropdown.contains(event.relatedTarget)) return;
-  closeDropdowns();
-  setDropdownOpen(dropdown, true);
-});
 nav.addEventListener('pointerout', event => {
   if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 1200px) and (hover: hover)').matches) return;
   const dropdown = event.target.closest('.nav-dropdown');
@@ -366,7 +380,7 @@ nav.addEventListener('pointerout', event => {
 });
 nav.addEventListener('focusout', event => {
   const dropdown = event.target.closest('.nav-dropdown');
-  if (dropdown && !dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) {
+  if (dropdown && !dropdown.contains(event.relatedTarget)) {
     setDropdownOpen(dropdown, false);
   }
 });
