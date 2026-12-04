@@ -176,12 +176,15 @@ function productCard(product) {
 
 function renderChrome() {
   $('#announcement').textContent = site.announcement;
-  $('#age-menu').innerHTML = ageMenu.map(item => `<a class="link-dark text-decoration-none" href="${collectionUrl(item.filter)}">${item.label}</a>`).join('');
+  const ageLinks = ageMenu.map(item => `<a class="link-dark text-decoration-none" href="${collectionUrl(item.filter)}">${item.label}</a>`).join('');
+  $('#age-menu').innerHTML = ageLinks;
+  $('#mobile-age-menu').innerHTML = ageLinks;
+  $('#mobile-social').innerHTML = $('#social-media').innerHTML;
   $('#main-menu').innerHTML = menu.map((item, index) => item.children ? `
     <li class="nav-item dropdown nav-dropdown">
-      <button type="button" class="nav-link dropdown-toggle nav-trigger" aria-expanded="false" aria-controls="menu-${item.filter}">${item.label}</button>
-      <div class="dropdown-menu shadow overflow-auto ${index >= menu.length / 2 ? 'dropdown-menu-xl-end' : ''}" id="menu-${item.filter}" data-bs-popper="static" style="max-height: 50vh">${item.children.map(child => `<a class="dropdown-item d-flex align-items-center gap-2 py-2" href="${collectionUrl(child.filter)}"><img class="rounded object-fit-cover flex-shrink-0" src="${submenuImage(child, item.image)}" alt="" width="44" height="40" loading="eager" decoding="async"><span>${child.label}</span></a>`).join('')}</div>
-    </li>` : `<li class="nav-item"><a class="nav-link" href="${collectionUrl(item.filter)}">${item.label}</a></li>`).join('');
+      <button type="button" class="nav-link dropdown-toggle nav-trigger" aria-expanded="false" aria-controls="menu-${item.filter}"><img class="mobile-menu-image d-xl-none" src="${submenuImage(item, item.image)}" alt=""><span>${item.label}</span></button>
+      <div class="dropdown-menu shadow overflow-auto ${index >= menu.length / 2 ? 'dropdown-menu-xl-end' : ''}" id="menu-${item.filter}" data-bs-popper="static">${item.children.map(child => `<a class="dropdown-item d-flex align-items-center gap-2 py-2" href="${collectionUrl(child.filter)}"><img class="rounded object-fit-cover flex-shrink-0" src="${submenuImage(child, item.image)}" alt="" width="44" height="40" loading="eager" decoding="async"><span>${child.label}</span></a>`).join('')}</div>
+    </li>` : `<li class="nav-item"><a class="nav-link" href="${collectionUrl(item.filter)}"><img class="mobile-menu-image d-xl-none" src="${submenuImage(item, item.image)}" alt=""><span>${item.label}</span></a></li>`).join('');
   $('#footer-menu').innerHTML = menu.map(item => `<a class="link-light link-opacity-75 text-decoration-none" href="${collectionUrl(item.filter)}">${item.label}</a>`).join('');
   $('#hero-image').src = site.hero.image;
   $('#hero-title').innerHTML = escapeHtml(site.hero.title).replace('\n', '<br>');
@@ -322,8 +325,7 @@ function closeDropdowns() {
 
 function closeMenus() {
   nav.classList.remove('show');
-  nav.style.removeProperty('max-height');
-  nav.style.removeProperty('overflow-y');
+  document.body.classList.remove('mobile-menu-open');
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.setAttribute('aria-label', 'Open menu');
   closeDropdowns();
@@ -365,10 +367,18 @@ document.addEventListener('click', event => {
     const open = trigger.getAttribute('aria-expanded') !== 'true';
     closeDropdowns();
     setDropdownOpen(dropdown, open);
-  } else if (event.target.closest('.nav-dropdown .dropdown-item')) {
+  } else if (event.target.closest('.nav-dropdown .dropdown-item, #mobile-age-menu a, #main-menu > .nav-item > a')) {
     closeMenus();
   } else if (!event.target.closest('.nav-dropdown')) {
     closeDropdowns();
+  }
+});
+nav.addEventListener('pointerover', event => {
+  if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 1200px) and (hover: hover)').matches) return;
+  const dropdown = event.target.closest('.nav-dropdown');
+  if (dropdown && !dropdown.contains(event.relatedTarget)) {
+    closeDropdowns();
+    setDropdownOpen(dropdown, true);
   }
 });
 nav.addEventListener('pointerout', event => {
@@ -386,11 +396,16 @@ nav.addEventListener('focusout', event => {
 });
 menuToggle.addEventListener('click', () => {
   const open = nav.classList.toggle('show');
-  nav.style.maxHeight = open ? 'calc(100dvh - 5rem)' : '';
-  nav.style.overflowY = open ? 'auto' : '';
+  document.body.classList.toggle('mobile-menu-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (open) $('#mobile-menu-close').focus();
 });
+$('#mobile-menu-close').addEventListener('click', () => {
+  closeMenus();
+  menuToggle.focus();
+});
+window.matchMedia('(min-width: 1200px)').addEventListener('change', closeMenus);
 searchToggle.addEventListener('click', () => {
   searchPanel.hidden = !searchPanel.hidden;
   searchToggle.setAttribute('aria-expanded', String(!searchPanel.hidden));
@@ -417,9 +432,11 @@ document.addEventListener('keydown', event => {
       closeSearch();
       searchToggle.focus();
     }
+    const mobileMenuOpen = nav.classList.contains('show');
     const activeDropdown = document.activeElement.closest('.nav-dropdown');
     closeMenus();
-    if (activeDropdown) activeDropdown.querySelector('.nav-trigger').focus();
+    if (mobileMenuOpen) menuToggle.focus();
+    else if (activeDropdown) activeDropdown.querySelector('.nav-trigger').focus();
   }
 });
 window.addEventListener('hashchange', route);

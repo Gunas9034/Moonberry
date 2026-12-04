@@ -2,7 +2,7 @@
 
 A lightweight, responsive storefront prototype for baby and family essentials.
 The site uses Bootstrap 5 and vanilla JavaScript, with no build step. Bootstrap
-is loaded from a CDN; no custom stylesheet is required.
+is loaded from a CDN, with a small inline style for submenu highlighting.
 
 ## Run locally
 
@@ -22,7 +22,9 @@ an internet connection.
 
 The `menu` array in `app.js` defines navigation and collection links. Add
 submenu entries to an item's `children` array and include their filter IDs in
-the corresponding products' `filters` arrays.
+the corresponding products' `filters` arrays. On desktop, hovering over a menu
+opens its submenu; menus also support click and keyboard interaction. On mobile,
+the menu opens as a scrollable full-screen panel with shop-by-age and social links.
 
 Products can be opened from their cards, sorted and added to a browser-local
 bag. Categories without sample products show an empty state. Accounts, orders

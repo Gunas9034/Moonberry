@@ -11,6 +11,103 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    .nav-dropdown .dropdown-item:hover,
+    .nav-dropdown .dropdown-item:focus-visible {
+      background-color: var(--bs-success-bg-subtle);
+      color: var(--bs-success-text-emphasis);
+    }
+
+    .nav-dropdown .dropdown-menu {
+      max-height: 50vh;
+    }
+
+    @media (max-width: 1199.98px) {
+      body.mobile-menu-open {
+        overflow: hidden;
+      }
+
+      #primary-nav.show {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        display: block;
+        overflow-y: auto;
+        background: #fff;
+      }
+
+      .mobile-nav-header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #baf5f2;
+        padding: .75rem 1.25rem;
+      }
+
+      #main-menu {
+        padding: .5rem 1.25rem;
+      }
+
+      #main-menu .nav-trigger,
+      #main-menu > .nav-item > a {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        min-height: 4rem;
+        padding: .5rem;
+        color: #343434;
+        text-align: left;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .mobile-menu-image {
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      #main-menu .dropdown-toggle::after {
+        margin-left: auto;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        padding: 4px;
+        transform: rotate(-45deg);
+      }
+
+      #main-menu .dropdown-toggle[aria-expanded="true"]::after {
+        transform: rotate(45deg);
+      }
+
+      #main-menu .dropdown-menu {
+        max-height: none;
+        margin: 0 0 .5rem 3.75rem;
+        border: 0;
+        box-shadow: none !important;
+      }
+
+      #main-menu .dropdown-item {
+        white-space: normal;
+      }
+
+      .mobile-nav-extra {
+        background: #c3f6f3;
+        padding: 1.25rem 1.75rem;
+      }
+
+      #mobile-age-menu a {
+        display: block;
+        padding: .3rem 0;
+      }
+
+      #mobile-social {
+        border-top: 1px solid rgba(255, 255, 255, .8);
+      }
+    }
+  </style>
   <script src="app.js" defer></script>
 </head>
 
@@ -19,7 +116,7 @@
   <div class="bg-success-subtle border-bottom">
     <div class="container-xxl d-flex align-items-center gap-4 py-2 small">
       <div class="d-flex align-items-center flex-grow-1 gap-4 overflow-auto text-nowrap" id="age-menu"></div>
-      <div class="d-flex align-items-center gap-3 flex-shrink-0" aria-label="Social media">
+      <div class="d-flex align-items-center gap-3 flex-shrink-0" id="social-media" aria-label="Social media">
         <a class="link-dark" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
           aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
             fill="none" stroke="currentColor" stroke-width="1.8">
@@ -76,7 +173,15 @@
         </div>
       </div>
       <div class="collapse navbar-collapse w-100" id="primary-nav">
+        <div class="mobile-nav-header d-xl-none">
+          <button class="btn-close" id="mobile-menu-close" type="button" aria-label="Close menu"></button>
+        </div>
         <ul class="navbar-nav me-auto small fw-semibold" id="main-menu"></ul>
+        <div class="mobile-nav-extra d-xl-none">
+          <h2 class="h6 fw-bold mb-2">Shop by age</h2>
+          <div id="mobile-age-menu"></div>
+        </div>
+        <div class="mobile-nav-extra d-flex d-xl-none align-items-center gap-3" id="mobile-social" aria-label="Social media"></div>
       </div>
     </nav>
     <div class="container-xxl pb-3" id="search-panel" hidden>
