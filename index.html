@@ -193,6 +193,7 @@
   </header>
 
   <main>
+    <div class="container alert alert-danger mt-3" id="catalog-error" role="alert" hidden>We could not load the product catalog. Please try again later.</div>
     <div id="home-view">
       <section class="position-relative bg-info-subtle" aria-label="Featured offer">
         <div class="ratio" style="--bs-aspect-ratio:40%"><img class="object-fit-cover" id="hero-image" alt=""
@@ -287,7 +288,7 @@
         </div>
       </div>
       <div class="border-top border-secondary mt-5 pt-3 small text-white-50 text-center">© <span id="year"></span> Moon Berry. All
-        rights reserved. Product details and prices are illustrative.</div>
+        rights reserved.</div>
     </div>
   </footer>
 
@@ -302,8 +303,18 @@
       <div class="flex-grow-1" id="bag-items"></div>
       <div class="border-top pt-3">
         <div class="d-flex justify-content-between"><span>Subtotal</span><strong id="bag-total">₹0</strong></div>
-        <p class="small text-secondary mt-3">This is a sample storefront. Checkout is not connected.</p><button
-          class="btn btn-dark w-100" id="continue-shopping">Continue shopping</button>
+        <p class="small text-secondary mt-3">Orders are submitted without online payment. Shipping and payment arrangements will be confirmed separately.</p>
+        <p id="checkout-success" class="text-success" role="status"></p>
+        <button class="btn btn-dark w-100 mb-2" id="checkout-button" type="button" disabled>Place an order</button>
+        <form id="checkout-form" hidden>
+          <label class="form-label" for="checkout-name">Full name</label><input class="form-control mb-2" id="checkout-name" name="name" maxlength="150" required>
+          <label class="form-label" for="checkout-email">Email</label><input class="form-control mb-2" id="checkout-email" name="email" type="email" maxlength="254" required>
+          <label class="form-label" for="checkout-phone">Phone</label><input class="form-control mb-2" id="checkout-phone" name="phone" type="tel" maxlength="40" required>
+          <label class="form-label" for="checkout-address">Delivery address</label><textarea class="form-control mb-2" id="checkout-address" name="address" maxlength="1000" required></textarea>
+          <p class="text-danger" id="checkout-error" role="alert"></p>
+          <button class="btn btn-dark w-100 mb-2" type="submit">Submit order</button>
+        </form>
+        <button class="btn btn-outline-dark w-100" id="continue-shopping">Continue shopping</button>
       </div>
     </div>
   </aside>

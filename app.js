@@ -22,7 +22,7 @@ const submenuImageAssets = new Map([
 ]);
 
 const site = {
-  announcement: 'Welcome to Moon Berry — a preview of our family essentials',
+  announcement: 'Welcome to Moon Berry — family essentials for every day',
   hero: { title: 'Soft Comfort\nMade Stress Free', tagline: 'Discover your everyday favourites!', image: images.sleep.replace('w=700', 'w=1800') },
   story: { title: 'Made for the moments that matter.', image: images.hands.replace('w=700', 'w=1000'), text: 'At Moon Berry, we believe the simplest things make the sweetest memories. We create easy, feel-good essentials for the little people you love and the grown-ups who love them.' }
 };
@@ -100,29 +100,11 @@ const menu = [
     { label: 'All Gifts', filter: 'gifting', image: images.hands }] }
 ];
 
-const products = [
-  { id: 'cloth-diaper', name: 'Freesize Cloth Diaper', category: 'Cloth Diapers', description: 'Adjustable and reusable', price: 799, tag: 'Bestseller', filters: ['diapers', 'freesize-diapers', 'age-newborn', 'age-toddler'], image: images.sleep },
-  { id: 'night-diaper', name: 'Overnight Cloth Diaper', category: 'Cloth Diapers', description: 'Extra absorbent for sleep', price: 899, tag: 'New', filters: ['diapers', 'overnight-diapers', 'age-toddler'], image: images.baby },
-  { id: 'kids-pants', name: 'Kids Everyday Pants', category: 'Underwear & Pants', description: 'Soft stretch cotton', price: 449, tag: 'Kids', filters: ['underwear', 'kids-pants', 'age-growing'], image: images.child },
-  { id: 'adult-pants', name: 'Comfort Underwear', category: 'Underwear & Pants', description: 'Breathable everyday wear', price: 399, tag: 'Adult', filters: ['underwear', 'adult-underwear', 'age-adult'], image: images.style },
-  { id: 'langot', name: 'Little Love Langot', category: 'Langots & Nappies', description: 'Soft cotton for newborns', price: 349, tag: 'Newborn', filters: ['langots', 'cotton-langots', 'newborn-langots', 'newborn', 'age-newborn'], image: images.baby },
-  { id: 'nappy', name: 'Cloud Soft Nappies', category: 'Langots & Nappies', description: 'Gentle, quick-dry layers', price: 549, tag: 'Baby', filters: ['langots', 'baby-nappies', 'age-newborn'], image: images.hands },
-  { id: 'baby-tee', name: 'Everyday Baby Tee', category: 'Baby T-shirts', description: 'A soft start to the day', price: 449, tag: 'Baby', filters: ['tshirts', 'baby-tees', 'age-newborn', 'age-toddler'], image: images.sleep },
-  { id: 'kids-tee', name: 'Little Explorer Tee', category: 'Kids T-shirts', description: 'Made for play, all day', price: 599, tag: 'Kids', filters: ['tshirts', 'kids-tees', 'age-growing'], image: images.kids },
-  { id: 'adult-tee', name: 'The Everyday Tee', category: 'Adult T-shirts', description: 'An easy everyday favourite', price: 799, tag: 'Adult', filters: ['tshirts', 'adult-tees', 'age-adult'], image: images.adult },
-  { id: 'baby-inner', name: 'First Layer Vest Set', category: 'Baby Innerwear', description: 'Pack of 3 soft vests', price: 499, tag: 'Baby', filters: ['inners', 'baby-inners', 'age-newborn', 'age-toddler'], image: images.play },
-  { id: 'kids-inner', name: 'Everyday Kids Inners', category: 'Kids Innerwear', description: 'Easy comfort for busy days', price: 549, tag: 'Kids', filters: ['inners', 'kids-inners', 'age-growing'], image: images.child },
-  { id: 'adult-inner', name: 'The Comfort Layer', category: 'Adult Innerwear', description: 'The first layer you reach for', price: 649, tag: 'Adult', filters: ['inners', 'adult-inners', 'age-adult'], image: images.style },
-  { id: 'mom-care', name: 'Reusable Period Pad Set', category: 'Periods & Mom Care', description: 'Comfortable, washable pads', price: 699, tag: 'Mom', filters: ['mom', 'period-pads', 'age-adult'], image: images.style },
-  { id: 'little-kit', name: 'Little Essentials Kit', category: 'Little Essentials', description: 'Everyday helpers for baby', price: 599, tag: 'Kit', filters: ['little', 'little-kits', 'age-newborn', 'age-toddler'], image: images.hands },
-  { id: 'thermal-set', name: 'Cozy Thermal Set', category: 'Thermal Wear', description: 'Warm, light layers', price: 899, tag: 'Winter', filters: ['thermal', 'kids-thermal', 'age-growing'], image: images.kids },
-  { id: 'newborn-kit', name: 'Newborn Starter Kit', category: 'New Born Essentials', description: 'Everything for the first days', price: 1299, tag: 'Starter', filters: ['newborn', 'newborn-kits', 'gift-newborn-kits', 'gifting', 'age-newborn'], image: images.baby },
-  { id: 'gift-box', name: 'Moon Berry Gift Box', category: 'Gifting', description: 'A thoughtful welcome gift', price: 1499, tag: 'Gift', filters: ['gifting', 'gift-boxes', 'age-newborn'], image: images.sleep }
-];
+let products = [];
 
 // ---- Application logic ----
 const $ = selector => document.querySelector(selector);
-const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 });
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const collectionUrl = filter => `#/c/${filter}`;
 const submenuImage = (child, parentImage) => {
@@ -152,25 +134,14 @@ const toast = $('#toast');
 let bag = {};
 let toastTimer;
 
-try {
-  const saved = JSON.parse(localStorage.getItem('moonberry-bag') || '{}');
-  if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
-    for (const product of products) {
-      if (Number.isSafeInteger(saved[product.id]) && saved[product.id] > 0) bag[product.id] = saved[product.id];
-    }
-  }
-} catch (error) {
-  console.warn('Could not load the saved shopping bag.', error);
-}
-
 function productCard(product) {
   return `<div class="card h-100 border-0 bg-transparent">
     <div class="position-relative">
-      <a class="d-block" href="#/p/${product.id}" aria-label="View ${escapeHtml(product.name)}"><div class="ratio ratio-1x1"><img class="object-fit-cover rounded" src="${product.image}" alt="" loading="lazy"></div></a>
+      <a class="d-block" href="#/p/${product.id}" aria-label="View ${escapeHtml(product.name)}"><div class="ratio ratio-1x1"><img class="object-fit-cover rounded" src="${escapeHtml(product.image)}" alt="" loading="lazy"></div></a>
       <span class="badge text-bg-light position-absolute top-0 start-0 m-2">${escapeHtml(product.tag)}</span>
-      <button class="btn btn-light rounded-circle position-absolute bottom-0 end-0 m-2 fs-5" type="button" data-add="${product.id}" aria-label="Add ${escapeHtml(product.name)} to bag">+</button>
+      <button class="btn btn-light rounded-circle position-absolute bottom-0 end-0 m-2 fs-5" type="button" data-add="${product.id}" aria-label="Add ${escapeHtml(product.name)} to bag" ${product.stock ? '' : 'disabled'}>+</button>
     </div>
-    <div class="card-body px-0"><p class="small text-success text-uppercase mb-1">${escapeHtml(product.category)}</p><h3 class="h5 product-title"><a class="link-dark text-decoration-none" href="#/p/${product.id}">${escapeHtml(product.name)}</a></h3><p class="small text-secondary mb-2">${escapeHtml(product.description)}</p><p class="fw-semibold mb-0">${currency.format(product.price)}</p></div>
+    <div class="card-body px-0"><p class="small text-success text-uppercase mb-1">${escapeHtml(product.category)}</p><h3 class="h5 product-title"><a class="link-dark text-decoration-none" href="#/p/${product.id}">${escapeHtml(product.name)}</a></h3><p class="small text-secondary mb-2">${escapeHtml(product.description)}</p><p class="fw-semibold mb-0">${currency.format(product.price)}${product.stock ? '' : ' · Out of stock'}</p></div>
   </div>`;
 }
 
@@ -182,9 +153,9 @@ function renderChrome() {
   $('#mobile-social').innerHTML = $('#social-media').innerHTML;
   $('#main-menu').innerHTML = menu.map((item, index) => item.children ? `
     <li class="nav-item dropdown nav-dropdown">
-      <button type="button" class="nav-link dropdown-toggle nav-trigger" aria-expanded="false" aria-controls="menu-${item.filter}"><img class="mobile-menu-image d-xl-none" src="${submenuImage(item, item.image)}" alt=""><span>${item.label}</span></button>
-      <div class="dropdown-menu shadow overflow-auto ${index >= menu.length / 2 ? 'dropdown-menu-xl-end' : ''}" id="menu-${item.filter}" data-bs-popper="static">${item.children.map(child => `<a class="dropdown-item d-flex align-items-center gap-2 py-2" href="${collectionUrl(child.filter)}"><img class="rounded object-fit-cover flex-shrink-0" src="${submenuImage(child, item.image)}" alt="" width="44" height="40" loading="eager" decoding="async"><span>${child.label}</span></a>`).join('')}</div>
-    </li>` : `<li class="nav-item"><a class="nav-link" href="${collectionUrl(item.filter)}"><img class="mobile-menu-image d-xl-none" src="${submenuImage(item, item.image)}" alt=""><span>${item.label}</span></a></li>`).join('');
+      <button type="button" class="nav-link dropdown-toggle nav-trigger" aria-expanded="false" aria-controls="menu-${item.filter}"><img class="mobile-menu-image d-xl-none" src="${escapeHtml(submenuImage(item, item.image))}" alt=""><span>${item.label}</span></button>
+      <div class="dropdown-menu shadow overflow-auto ${index >= menu.length / 2 ? 'dropdown-menu-xl-end' : ''}" id="menu-${item.filter}" data-bs-popper="static">${item.children.map(child => `<a class="dropdown-item d-flex align-items-center gap-2 py-2" href="${collectionUrl(child.filter)}"><img class="rounded object-fit-cover flex-shrink-0" src="${escapeHtml(submenuImage(child, item.image))}" alt="" width="44" height="40" loading="eager" decoding="async"><span>${child.label}</span></a>`).join('')}</div>
+    </li>` : `<li class="nav-item"><a class="nav-link" href="${collectionUrl(item.filter)}"><img class="mobile-menu-image d-xl-none" src="${escapeHtml(submenuImage(item, item.image))}" alt=""><span>${item.label}</span></a></li>`).join('');
   $('#footer-menu').innerHTML = menu.map(item => `<a class="link-light link-opacity-75 text-decoration-none" href="${collectionUrl(item.filter)}">${item.label}</a>`).join('');
   $('#hero-image').src = site.hero.image;
   $('#hero-title').innerHTML = escapeHtml(site.hero.title).replace('\n', '<br>');
@@ -215,8 +186,8 @@ function renderProduct(product) {
   $('#product-detail').innerHTML = `
     <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a class="link-dark" href="#/">Home</a></li><li class="breadcrumb-item active" aria-current="page">${escapeHtml(product.name)}</li></ol></nav>
     <div class="row g-4 g-lg-5">
-      <div class="col-md-6"><div class="ratio ratio-1x1"><img class="object-fit-cover rounded" src="${product.image}" alt="${escapeHtml(product.name)}"></div></div>
-      <div class="col-md-6"><p class="text-success text-uppercase small fw-semibold">${escapeHtml(product.category)}</p><h1 class="display-6 fw-semibold">${escapeHtml(product.name)}</h1><p class="fs-4 fw-semibold">${currency.format(product.price)}</p><p class="text-secondary">${escapeHtml(product.description)}</p><p class="small text-secondary">This product and its price are illustrative. Checkout is not connected.</p><button class="btn btn-dark btn-lg w-100" type="button" data-add="${product.id}">Add to bag</button></div>
+      <div class="col-md-6"><div class="ratio ratio-1x1"><img class="object-fit-cover rounded" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}"></div></div>
+      <div class="col-md-6"><p class="text-success text-uppercase small fw-semibold">${escapeHtml(product.category)}</p><h1 class="display-6 fw-semibold">${escapeHtml(product.name)}</h1><p class="fs-4 fw-semibold">${currency.format(product.price)}</p><p class="text-secondary">${escapeHtml(product.description)}</p><button class="btn btn-dark btn-lg w-100" type="button" data-add="${product.id}" ${product.stock ? '' : 'disabled'}>${product.stock ? 'Add to bag' : 'Out of stock'}</button></div>
     </div>`;
 }
 
@@ -291,6 +262,7 @@ function renderBag() {
   $('#bag-count').textContent = totalItems;
   bagToggle.setAttribute('aria-label', `Open shopping bag, ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`);
   $('#bag-total').textContent = currency.format(total);
+  $('#checkout-button').disabled = items.length === 0;
   $('#bag-items').innerHTML = items.length ? items.map(product => `
     <div class="d-flex justify-content-between gap-3 py-3 border-bottom"><div><h3 class="h6">${escapeHtml(product.name)}</h3><p class="small text-secondary mb-2">${currency.format(product.price)} each</p><div class="d-flex align-items-center gap-2"><button class="btn btn-sm btn-outline-secondary" type="button" data-change="${product.id}" data-delta="-1" aria-label="Remove one ${escapeHtml(product.name)}">−</button><span>${bag[product.id]}</span><button class="btn btn-sm btn-outline-secondary" type="button" data-change="${product.id}" data-delta="1" aria-label="Add one ${escapeHtml(product.name)}">+</button></div></div><strong>${currency.format(product.price * bag[product.id])}</strong></div>`).join('') : '<p class="text-secondary">Your bag is empty. Explore our collection to find something you like.</p>';
 }
@@ -348,6 +320,10 @@ document.addEventListener('click', event => {
   if (add) {
     const product = products.find(item => item.id === add.dataset.add);
     if (!product) return;
+    if ((bag[product.id] || 0) >= Math.min(product.stock, 100)) {
+      showToast('No more stock is available for this item.');
+      return;
+    }
     bag[product.id] = (bag[product.id] || 0) + 1;
     const saved = saveBag();
     renderBag();
@@ -356,6 +332,11 @@ document.addEventListener('click', event => {
   const change = event.target.closest('[data-change]');
   if (change) {
     const id = change.dataset.change;
+    const product = products.find(item => item.id === id);
+    if (!product || (Number(change.dataset.delta) > 0 && bag[id] >= Math.min(product.stock, 100))) {
+      showToast('No more stock is available for this item.');
+      return;
+    }
     bag[id] += Number(change.dataset.delta);
     if (bag[id] <= 0) delete bag[id];
     saveBag();
@@ -440,6 +421,76 @@ document.addEventListener('keydown', event => {
   }
 });
 window.addEventListener('hashchange', route);
-renderChrome();
-renderBag();
-route();
+$('#checkout-button').addEventListener('click', () => {
+  $('#checkout-form').hidden = false;
+  $('#checkout-name').focus();
+});
+$('#checkout-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button[type="submit"]');
+  const errorMessage = $('#checkout-error');
+  errorMessage.textContent = '';
+  submit.disabled = true;
+  try {
+    const fields = Object.fromEntries(new FormData(form));
+    const response = await fetch('api/orders.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, items: bag, prices: Object.fromEntries(products.filter(product => bag[product.id]).map(product => [product.id, Math.round(product.price * 100)])) })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not submit your order.');
+    for (const product of products) {
+      if (bag[product.id]) product.stock -= bag[product.id];
+    }
+    bag = {};
+    saveBag();
+    renderBag();
+    renderChrome();
+    const productMatch = location.hash.match(/^#\/p\/([\w-]+)$/);
+    if (productMatch) {
+      const product = products.find(item => item.id === productMatch[1]);
+      if (product) renderProduct(product);
+    }
+    form.reset();
+    form.hidden = true;
+    $('#checkout-success').textContent = `Order #${result.orderId} submitted. No payment was collected.`;
+  } catch (error) {
+    console.error('Order submission failed:', error);
+    errorMessage.textContent = error instanceof TypeError || error instanceof SyntaxError
+      ? 'The connection failed. Your order may have been submitted; please check with the store before retrying.'
+      : error.message || 'Could not submit your order. Please check with the store before retrying.';
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+async function start() {
+  try {
+    const response = await fetch('api/products.php', { cache: 'no-store' });
+    if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+      throw new Error('The catalog endpoint did not return JSON. Make sure the site is served by PHP, not a static server.');
+    }
+    const data = await response.json();
+    if (!response.ok || !Array.isArray(data.products)) throw new Error(data.error || 'Invalid catalog response.');
+    products = data.products;
+    try {
+      const saved = JSON.parse(localStorage.getItem('moonberry-bag') || '{}');
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+        for (const product of products) {
+          if (Number.isSafeInteger(saved[product.id]) && saved[product.id] > 0 && product.stock > 0) bag[product.id] = Math.min(saved[product.id], product.stock, 100);
+        }
+      }
+    } catch (error) {
+      console.warn('Could not load the saved shopping bag.', error);
+    }
+    renderChrome();
+    renderBag();
+    route();
+  } catch (error) {
+    console.error('Could not load the catalog:', error);
+    $('#catalog-error').hidden = false;
+  }
+}
+start();
