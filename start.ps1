@@ -11,4 +11,4 @@ if (-not (Get-Process mariadbd -ErrorAction SilentlyContinue)) {
     Start-Sleep 5
 }
 Write-Host 'Moon Berry: http://localhost:8000  Admin: http://localhost:8000/admin/'
-& $php -S localhost:8000 -t $root
+& $php -S localhost:8000 -t $root "$root\router.php"
